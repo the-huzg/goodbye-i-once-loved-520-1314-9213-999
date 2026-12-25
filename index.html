@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi cậu ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 90%;
+            width: 350px;
+            transition: all 0.5s ease;
+        }
+        h1 { color: #e84393; font-size: 24px; }
+        p { color: #444; line-height: 1.6; font-size: 16px; }
+        #letter { display: none; text-align: left; margin-top: 15px; }
+        button {
+            background: #e84393;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(232, 67, 147, 0.4);
+            transition: transform 0.2s;
+        }
+        button:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div id="cover">
+            <h1>💌 Có một bức thư nhỏ...</h1>
+            <p>Dành riêng cho cậu. Bấm nút bên dưới để mở nhé!</p>
+            <button onclick="openLetter()">Mở thư</button>
+        </div>
+        <div id="letter">
+            <h1 style="text-align: center;">Gửi cậu,</h1>
+            <p>
+                Trước hết, tớ cảm ơn cậu vì đã xuất hiện vào thời điểm tăm tối nhất của cuộc đời tớ. Từ khi quen cậu, cuộc đời tớ như bước sang một trang hoàn toàn mới. Trước đó tớ rất ghét cuộc sống này, thậm chí còn từng thử 44. Áp lực từ cả gia đình lẫn học tập khiến tớ cảm thấy ngột ngạt; tớ sống trong một môi trường mà bạo hành gia đình diễn ra thường xuyên như cơm bữa. Tớ từng nói tớ ghét rượu bia đúng chứ? Cậu biết tại sao không? Vì ông già nhà tớ mỗi lần đi uống rượu về là sẽ đánh đập mẹ tớ, tớ và các em. Tớ rất thương mẹ, nhưng chỉ trong khoảng thời gian hắn ta đi nhậu thì tớ mới tìm lại được một chút yên bình ít ỏi. Thậm chí có hôm chỉ vì trời mưa, tớ đi xe bị té và gãy một cái gương, không như những bậc cha mẹ khác thay vì hỏi con có bị thương không thì tớ phải ăn một cái gậy sắt vào đầu, lúc đó tớ chảy rất nhiều máu...
+                <br><br>
+                Người ta nói chỉ khi về nhà mới có cảm giác an toàn, tớ thì ngược lại. Ở trong căn nhà đó, chỉ cần tớ dậy trễ 5 phút thì tớ sẽ bị dội một xô nước lạnh vào mặt để tỉnh táo hơn. Những thằng cùng lớp ghen tị vì nhà tớ giàu, đủ điều kiện, nhưng họ đâu biết để sinh tồn trong gia đình đó tớ đã phải trải qua những gì. Họ sẵn sàng dùng cả trăm triệu để mua những thứ họ thích, còn đối với con cái thì đến 20k tớ cũng không có. Haha, tớ từng nghĩ mình sống đến được ngày hôm nay là một phép màu đấy.
+                <br><br>
+                Cảm ơn cậu vì đã đọc những dòng tâm sự của tớ. Trong khoảnh khắc tăm tối nhất ấy, cậu đã xuất hiện rực rỡ như ánh mặt trời. Cậu của khi đó đã kéo tớ lên từ miệng hố sâu, cho tớ hy vọng để sống tiếp. Tớ không muốn cho cậu biết mặt của bản thân vì lúc đó tớ rất tự ti, vì những vết sẹo trên người. Tớ từng nghĩ tương lai gặp lại cậu sẽ bắt đầu lại một thứ tình cảm còn dang dở mà tớ chưa kịp nói ra, và tớ muốn gặp cậu với một phiên bản hoàn hảo nhất, chứ không phải một con người xa lạ được chỉnh sửa để che đi những khuyết điểm trên cơ thể. Và khi có được một chút tự tin, thì cậu đã không còn ở đó nữa rồi...
+                <br><br>
+                Thật ra con người tớ khá ít bạn bè. Để tìm cách nhắn tin với cậu, tớ đã học rất nhiều, chứ không phải đi trap như cậu nghĩ. Tuy hơi phũ phàng, nhưng từ lúc bắt đầu mối quan hệ với tmai đến lúc kết thúc, tớ chưa một lần nào thật sự thích. Người tớ thích ngay từ đầu đến cuối chỉ có một mình cậu, nhưng cậu chỉ xem đó là đùa nên thôi đành vậy, tiếc thật. Thật ra lúc tớ block không phải chỉ vì cậu kick tớ ra để chơi với người khác, mà là tớ ghen tị khi cậu nói chuyện với người khác, trong khi tớ còn chưa nghe giọng cậu.
+                <br><br>
+                Nếu hai ta đã không thành đôi thì đành thôi vậy. Tớ chỉ muốn nói rằng tớ rất trân trọng từng khoảnh khắc được trò chuyện cùng cậu. Thật ra thì cậu không làm gì cả, nhưng từ cái khoảnh khắc cậu bước vào cuộc đời tớ thì tớ đã có thêm một mục tiêu mà mình phải làm, có thêm một mục đích để sống mới. Cảm ơn cậu vì là một phần trong thanh xuân của tớ. Cậu giống như tia nắng giữa những ngày u tối, đẹp đến mức tôi chỉ dám đứng từ xa mà nhìn. Tôi luôn muốn chạm tới tia nắng ấy, nhưng càng đưa tay, càng nhận ra mình chẳng thể giữ. Cậu chỉ xuất hiện một chút thôi cũng khiến cả ngày của tôi trở nên dịu dàng. Tôi thích cậu như cách người ta thích một tia nắng biết chẳng thể giữ, nhưng vẫn muốn đứng lại thật lâu. Chỉ tiếc rằng, tôi chưa bao giờ là bầu trời của cậu. Và rồi khi tia nắng ấy tắt, tôi vẫn đứng đây, nhớ một người chưa từng thuộc về mình. Nếu một ngày nào đó cậu gặp khó khăn gì, chỉ cần gọi cho tớ và cho tớ địa chỉ, tớ chắc chắn sẽ đến gặp cậu — lời hứa này có hiệu lực vĩnh viễn. Có lẽ cậu sẽ là người đầu tiên, có thể là cuối cùng mà tớ dành nhiều tình cảm đến thế. Tạm biệt cậu.
+            </p>
+            <p style="text-align: right; font-weight: bold; color: #e84393;">— Từ một người luôn nghĩ về cậu</p>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById('cover').style.display = 'none';
+            document.getElementById('letter').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
