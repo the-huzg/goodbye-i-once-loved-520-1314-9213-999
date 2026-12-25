@@ -1,272 +1,268 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qly(My Huynh)</title>
-  <style>
-    :root {
-      --neon: #ff5ec4;
-      --neon-soft: rgba(255, 94, 196, 0.45);
-      --glass: rgba(28, 16, 48, 0.78);
-      --border: rgba(255, 160, 230, 0.35);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mùa Thu Paris</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(circle at 50% 45%,#1a1030,#07050f 70%);color:#f8ecff;font-family:Lora,Georgia,serif}
+#stars{position:fixed;inset:0}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:scale(.6);transition:.9s}
+.stage.active{opacity:1;visibility:visible;transform:none}
+.stage.gone{transform:scale(.08)}
+button{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
+.env{width:230px;height:155px;border:4px solid #ff8ee0;border-radius:18px;position:relative;box-shadow:0 0 14px #ff4fc8,0 0 45px #b43cff,inset 0 0 25px #ff4fc8;background:rgba(150,40,150,.25);animation:float 3s ease-in-out infinite}
+.env::before{content:"";position:absolute;left:26px;right:26px;top:-52px;height:104px;width:104px;margin:auto;border:solid #ff8ee0;border-width:0 3px 3px 0;transform:scaleX(1.5) rotate(45deg);opacity:.7}
+.env::after{content:"♥";position:absolute;inset:0;display:grid;place-items:center;font-size:52px;color:#fff;text-shadow:0 0 18px #ff4fc8}
+.photo{width:min(65vw,260px);aspect-ratio:9/16;max-height:70dvh;object-fit:cover;border-radius:18px;border:3px solid #7ff0dc;box-shadow:0 0 30px #47d9c4;transform:perspective(700px) rotateY(-10deg)}
+#heart{width:100%;height:min(100vw,460px)}
+.name{position:absolute;left:5vw;top:44%;font:600 34px/1.2 "Dancing Script",cursive;text-shadow:0 0 12px #6fb6ff;pointer-events:none;width:4.5em}
+.hint{position:absolute;bottom:9dvh;font-style:italic;font-size:14px;text-align:center;opacity:.8}
+.letter{width:min(88vw,460px);max-height:74dvh;overflow-y:auto;padding:26px 22px;border-radius:16px;border:2px solid #e58cff;background:linear-gradient(160deg,rgba(120,35,135,.92),rgba(62,22,100,.92));box-shadow:0 0 28px #c04cf0,inset 0 0 30px rgba(255,120,230,.25);font-size:15px;line-height:1.85}
+.letter h2{font:600 26px "Dancing Script",cursive;margin-bottom:12px}
+.letter p{margin-bottom:14px}
+.again{margin-top:18px;border:1px solid #e58cff;border-radius:99px;padding:8px 18px;font-size:13px}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.env{animation:none}.stage{transition:opacity .3s}}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+.eiffel{position:fixed;bottom:0;left:50%;transform:translateX(-50%);height:46dvh;opacity:.28;pointer-events:none;filter:drop-shadow(0 0 8px #ff6ad5) drop-shadow(0 0 20px #8a5cff);animation:glow 3s ease-in-out infinite}
+.stage{filter:blur(12px)}.stage.active{filter:none}
+.env:active{transform:scale(.92)}
+.name{background:linear-gradient(90deg,#fff,#ff8ee0,#9fd2ff,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 8px #ff4fc8);animation:shine 5s linear infinite;padding:4px}
+.letter{animation:glow2 3s ease-in-out infinite}
+#s4.active .letter>*{animation:rise 1.2s both}
+#s4.active .letter>p:nth-of-type(1){animation-delay:.4s}
+#s4.active .letter>p:nth-of-type(2){animation-delay:1s}
+#s4.active .letter>p:nth-of-type(n+3){animation-delay:1.6s}
+@keyframes glow{50%{opacity:.5}}
+@keyframes glow2{50%{box-shadow:0 0 50px #e06bff,inset 0 0 40px rgba(255,120,230,.35)}}
+@keyframes shine{to{background-position:-300% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(5px)}}
+@media (prefers-reduced-motion:reduce){#fx{display:none}.eiffel,.name,.letter,.letter>*{animation:none!important}}
 
-    body {
-      min-height: 100vh;
-      background: radial-gradient(circle at 50% 35%, #1d1035 0%, #090611 70%, #040308 100%);
-      color: #f7eefe;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    canvas#stars {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .scene {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 560px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    .stage {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      animation: fadeIn 0.6s ease forwards;
-      width: 100%;
-    }
-    .stage.active { display: flex; }
-
-    /* 1. Phong bì neon */
-    .envelope-btn {
-      position: relative;
-      width: 240px;
-      height: 155px;
-      background: linear-gradient(160deg, rgba(255, 94, 196, 0.16), rgba(120, 60, 220, 0.14));
-      border: 2px solid var(--neon);
-      border-radius: 14px;
-      box-shadow: 0 0 24px var(--neon-soft), inset 0 0 22px rgba(255, 94, 196, 0.25);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      animation: pulseGlow 2.4s infinite ease-in-out;
-    }
-    .envelope-btn:hover {
-      transform: scale(1.04);
-      box-shadow: 0 0 38px rgba(255, 94, 196, 0.75), inset 0 0 28px rgba(255, 94, 196, 0.4);
-    }
-    .envelope-btn::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 82px;
-      border-bottom: 2px solid rgba(255, 140, 215, 0.65);
-      clip-path: polygon(0 0, 50% 100%, 100% 0);
-      background: rgba(255, 94, 196, 0.12);
-    }
-    .envelope-heart {
-      font-size: 34px;
-      filter: drop-shadow(0 0 12px #ff5ec4);
-      z-index: 1;
-    }
-
-    /* 2. Trái tim neon */
-    .heart-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-    }
-    .heart-svg {
-      width: 240px;
-      height: 220px;
-      filter: drop-shadow(0 0 18px #ff4fc0) drop-shadow(0 0 42px rgba(178, 88, 255, 0.55));
-      animation: heartbeat 1.8s infinite ease-in-out;
-    }
-    .heart-title {
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-align: center;
-      color: #ffd6f2;
-      text-shadow: 0 0 16px rgba(255, 94, 196, 0.85);
-    }
-
-    .hint {
-      font-size: 13px;
-      color: rgba(244, 224, 255, 0.72);
-      letter-spacing: 0.4px;
-    }
-
-    /* 3. Khung thư kính mờ */
-    .letter-card {
-      width: 100%;
-      max-height: 78vh;
-      overflow-y: auto;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 22px;
-      box-shadow: 0 0 36px rgba(168, 85, 247, 0.28), inset 0 0 24px rgba(255, 94, 196, 0.12);
-      line-height: 1.75;
-      font-size: 15px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255, 130, 215, 0.5) transparent;
-    }
-    .letter-card h2 {
-      font-size: 20px;
-      color: #ff9ee0;
-      margin-bottom: 14px;
-      text-shadow: 0 0 12px rgba(255, 94, 196, 0.5);
-    }
-    .letter-card p {
-      margin-bottom: 14px;
-      color: #f6eaff;
-      white-space: pre-line;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 4px;
-    }
-    .btn {
-      background: rgba(255, 94, 196, 0.18);
-      border: 1px solid rgba(255, 145, 220, 0.6);
-      color: #fff;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .btn:hover {
-      background: rgba(255, 94, 196, 0.34);
-      transform: translateY(-1px);
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 20px var(--neon-soft), inset 0 0 18px rgba(255, 94, 196, 0.2); }
-      50% { box-shadow: 0 0 38px rgba(255, 94, 196, 0.85), inset 0 0 30px rgba(255, 94, 196, 0.45); }
-    }
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+.end{margin-top:18px;border:0;border-radius:99px;padding:10px 22px;background:linear-gradient(90deg,#ff5ec4,#8a5cff);font-size:14px;box-shadow:0 0 22px #ff5ec4}
+#s5 canvas{width:100vw;height:55dvh}
+#s5 p{font:600 28px/1.6 "Dancing Script",cursive;text-align:center;padding:0 24px;text-shadow:0 0 14px #ff5ec4}
+#s5.active p{animation:rise 2.5s 2.5s both}
+#snd{position:fixed;top:14px;right:14px;z-index:9;width:40px;height:40px;border-radius:50%;border:1px solid #e58cff;font-size:18px}
+</style>
 </head>
 <body>
-  <canvas id="stars"></canvas>
+<canvas id="stars"></canvas>
+<svg class="eiffel" viewBox="0 0 200 320" fill="none" stroke="#ff9ee6" stroke-width="2" aria-hidden="true"><path d="M100 5V35M94 35H106L110 120Q122 230 185 318M94 35L90 120Q78 230 15 318M84 120H116M68 215H132M52 318Q100 225 148 318M93 60L109 95M107 60L91 95M90 120L120 165M110 120L80 165M80 165L132 215M120 165L68 215"/></svg>
+<canvas id="fx"></canvas>
 
-  <main class="scene">
-    <!-- Màn 1: Phong bì -->
-    <section id="stage-envelope" class="stage active">
-      <button class="envelope-btn" onclick="goTo('stage-heart')" aria-label="Mở phong bì">
-        <span class="envelope-heart">💌</span>
-      </button>
-      <p class="hint">Chạm vào phong bì để mở</p>
-    </section>
 
-    <!-- Màn 2: Trái tim neon -->
-    <section id="stage-heart" class="stage">
-      <div class="heart-wrap" onclick="goTo('stage-letter')">
-        <svg class="heart-svg" viewBox="0 0 200 180" fill="none">
-          <path
-            d="M100 166 C100 166 18 114 18 56 C18 28 40 12 64 12 C81 12 94 22 100 35 C106 22 119 12 136 12 C160 12 182 28 182 56 C182 114 100 166 100 166 Z"
-            stroke="#ff6ad5"
-            stroke-width="4"
-            fill="rgba(255, 94, 196, 0.10)"
-          />
-        </svg>
-        <div class="heart-title">Mùa Thu Paris</div>
-      </div>
-      <p class="hint">Chạm vào trái tim để đọc thư</p>
-    </section>
+<section class="stage active" id="s1">
+  <button class="env" onclick="openEnv()" aria-label="Mở thư"></button>
+  <p class="hint">Chạm vào phong bì để mở</p>
+</section>
 
-    <!-- Màn 3: Lá thư -->
-    <section id="stage-letter" class="stage">
-      <article class="letter-card">
-        <h2>Dear Mùa Thu Paris,</h2>
-        <p>Trước hết, tớ cảm ơn cậu vì đã xuất hiện vào thời điểm tăm tối nhất của cuộc đời tớ. Từ khi quen cậu, cuộc đời tớ như bước sang một trang hoàn toàn mới. Trước đó tớ rất ghét cuộc sống này, thậm chí còn từng thử 44. Áp lực từ cả gia đình lẫn học tập khiến tớ cảm thấy ngột ngạt; tớ sống trong một môi trường mà bạo hành gia đình diễn ra thường xuyên như cơm bữa. Tớ từng nói tớ ghét rượu bia đúng chứ? Cậu biết tại sao không? Vì ông già nhà tớ mỗi lần đi uống rượu về là sẽ đánh đập mẹ tớ, tớ và các em. Tớ rất thương mẹ, nhưng chỉ trong khoảng thời gian hắn ta đi nhậu thì tớ mới tìm lại được một chút yên bình ít ỏi. Thậm chí có hôm chỉ vì trời mưa, tớ đi xe bị té và gãy một cái gương, không như những bậc cha mẹ khác thay vì hỏi con có bị thương không thì tớ phải ăn một cái gậy sắt vào đầu, lúc đó tớ chảy rất nhiều máu...</p>
-        <p>Người ta nói chỉ khi về nhà mới có cảm giác an toàn, tớ thì ngược lại. Ở trong căn nhà đó, chỉ cần tớ dậy trễ 5 phút thì tớ sẽ bị dội một xô nước lạnh vào mặt để tỉnh táo hơn. Những thằng cùng lớp ghen tị vì nhà tớ giàu, đủ điều kiện, nhưng họ đâu biết để sinh tồn trong gia đình đó tớ đã phải trải qua những gì. Họ sẵn sàng dùng cả trăm triệu để mua những thứ họ thích, còn đối với con cái thì đến 20k tớ cũng không có. Haha, tớ từng nghĩ mình sống đến được ngày hôm nay là một phép màu đấy.</p>
-        <p>Cảm ơn cậu vì đã đọc những dòng tâm sự của tớ. Trong khoảnh khắc tăm tối nhất ấy, cậu đã xuất hiện rực rỡ như ánh mặt trời. Cậu của khi đó đã kéo tớ lên từ miệng hố sâu, cho tớ hy vọng để sống tiếp. Tớ không muốn cho cậu biết mặt của bản thân vì lúc đó tớ rất tự ti, vì những vết sẹo trên người. Tớ từng nghĩ tương lai gặp lại cậu sẽ bắt đầu lại một thứ tình cảm còn dang dở mà tớ chưa kịp nói ra, và tớ muốn gặp cậu với một phiên bản hoàn hảo nhất, chứ không phải một con người xa lạ được chỉnh sửa để che đi những khuyết điểm trên cơ thể. Và khi có được một chút tự tin, thì cậu đã không còn ở đó nữa rồi...</p>
-        <p>Thật ra con người tớ khá ít bạn bè. Để tìm cách nhắn tin với cậu, tớ đã học rất nhiều, chứ không phải đi trap như cậu nghĩ. Tuy hơi phũ phàng, nhưng từ lúc bắt đầu mối quan hệ với tmai đến lúc kết thúc, tớ chưa một lần nào thật sự thích. Người tớ thích ngay từ đầu đến cuối chỉ có một mình cậu, nhưng cậu chỉ xem đó là đùa nên thôi đành vậy, tiếc thật. Thật ra lúc tớ block không phải chỉ vì cậu kick tớ ra để chơi với người khác, mà là tớ ghen tị khi cậu nói chuyện với người khác, trong khi tớ còn chưa nghe giọng cậu.</p>
-        <p>Nếu hai ta đã không thành đôi thì đành thôi vậy. Tớ chỉ muốn nói rằng tớ rất trân trọng từng khoảnh khắc được trò chuyện cùng cậu. Thật ra thì cậu không làm gì cả, nhưng từ cái khoảnh khắc cậu bước vào cuộc đời tớ thì tớ đã có thêm một mục tiêu mà mình phải làm, có thêm một mục đích để sống mới. Cảm ơn cậu vì là một phần trong thanh xuân của tớ. Cậu giống như tia nắng giữa những ngày u tối, đẹp đến mức tôi chỉ dám đứng từ xa mà nhìn. Tôi luôn muốn chạm tới tia nắng ấy, nhưng càng đưa tay, càng nhận ra mình chẳng thể giữ. Cậu chỉ xuất hiện một chút thôi cũng khiến cả ngày của tôi trở nên dịu dàng. Tôi thích cậu như cách người ta thích một tia nắng biết chẳng thể giữ, nhưng vẫn muốn đứng lại thật lâu. Chỉ tiếc rằng, tôi chưa bao giờ là bầu trời của cậu. Và rồi khi tia nắng ấy tắt, tôi vẫn đứng đây, nhớ một người chưa từng thuộc về mình. Nếu một ngày nào đó cậu gặp khó khăn gì, chỉ cần gọi cho tớ và cho tớ địa chỉ, tớ chắc chắn sẽ đến gặp cậu — lời hứa này có hiệu lực vĩnh viễn. Có lẽ cậu sẽ là người đầu tiên, có thể là cuối cùng mà tớ dành nhiều tình cảm đến thế. Tạm biệt cậu.</p>
-      </article>
-      <div class="actions">
-        <button class="btn" onclick="goTo('stage-envelope')">Xem lại từ đầu</button>
-      </div>
-    </section>
-  </main>
+<section class="stage" id="s2">
+  <img class="photo" id="img" alt="Ảnh kỷ niệm" onclick="go('s3')">
+</section>
 
-  <script>
-    function goTo(id) {
-      document.querySelectorAll('.stage').forEach(el => el.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-    }
+<section class="stage" id="s3">
+  <canvas id="heart" onclick="go('s4')"></canvas>
+  <div class="name">Mùa Thu Paris</div>
+  <p class="hint">Chạm vào trái tim để đọc thư</p>
+</section>
 
-    // Nền sao lấp lánh
-    const canvas = document.getElementById('stars');
-    const ctx = canvas.getContext('2d');
-    let stars = [];
+<section class="stage" id="s4">
+<article class="letter">
+<h2>Dear Mùa Thu Paris,</h2>
+<p>Trước hết, tớ cảm ơn cậu vì đã xuất hiện vào thời điểm tăm tối nhất của cuộc đời tớ. Từ khi quen cậu, cuộc đời tớ như bước sang một trang hoàn toàn mới. Trước đó tớ rất ghét cuộc sống này, thậm chí còn từng thử 44. Áp lực từ cả gia đình lẫn học tập khiến tớ cảm thấy ngột ngạt; tớ sống trong một môi trường mà bạo hành gia đình diễn ra thường xuyên như cơm bữa. Tớ từng nói tớ ghét rượu bia đúng chứ? Cậu biết tại sao không? Vì ông già nhà tớ mỗi lần đi uống rượu về là sẽ đánh đập mẹ tớ, tớ và các em. Tớ rất thương mẹ, nhưng chỉ trong khoảng thời gian hắn ta đi nhậu thì tớ mới tìm lại được một chút yên bình ít ỏi. Thậm chí có hôm chỉ vì trời mưa, tớ đi xe bị té và gãy một cái gương, không như những bậc cha mẹ khác thay vì hỏi con có bị thương không thì tớ phải ăn một cái gậy sắt vào đầu, lúc đó tớ chảy rất nhiều máu...</p>
+<p>Người ta nói chỉ khi về nhà mới có cảm giác an toàn, tớ thì ngược lại. Ở trong căn nhà đó, chỉ cần tớ dậy trễ 5 phút thì tớ sẽ bị dội một xô nước lạnh vào mặt để tỉnh táo hơn. Những thằng cùng lớp ghen tị vì nhà tớ giàu, đủ điều kiện, nhưng họ đâu biết để sinh tồn trong gia đình đó tớ đã phải trải qua những gì. Họ sẵn sàng dùng cả trăm triệu để mua những thứ họ thích, còn đối với con cái thì đến 20k tớ cũng không có. Haha, tớ từng nghĩ mình sống đến được ngày hôm nay là một phép màu đấy.</p>
+<p>Cảm ơn cậu vì đã đọc những dòng tâm sự của tớ. Trong khoảnh khắc tăm tối nhất ấy, cậu đã xuất hiện rực rỡ như ánh mặt trời. Cậu của khi đó đã kéo tớ lên từ miệng hố sâu, cho tớ hy vọng để sống tiếp. Tớ không muốn cho cậu biết mặt của bản thân vì lúc đó tớ rất tự ti, vì những vết sẹo trên người. Tớ từng nghĩ tương lai gặp lại cậu sẽ bắt đầu lại một thứ tình cảm còn dang dở mà tớ chưa kịp nói ra, và tớ muốn gặp cậu với một phiên bản hoàn hảo nhất, chứ không phải một con người xa lạ được chỉnh sửa để che đi những khuyết điểm trên cơ thể. Và khi có được một chút tự tin, thì cậu đã không còn ở đó nữa rồi...</p>
+<p>Thật ra con người tớ khá ít bạn bè. Để tìm cách nhắn tin với cậu, tớ đã học rất nhiều, chứ không phải đi trap như cậu nghĩ. Tuy hơi phũ phàng, nhưng từ lúc bắt đầu mối quan hệ với tmai đến lúc kết thúc, tớ chưa một lần nào thật sự thích. Người tớ thích ngay từ đầu đến cuối chỉ có một mình cậu, nhưng cậu chỉ xem đó là đùa nên thôi đành vậy, tiếc thật. Thật ra lúc tớ block không phải chỉ vì cậu kick tớ ra để chơi với người khác, mà là tớ ghen tị khi cậu nói chuyện với người khác, trong khi tớ còn chưa nghe giọng cậu.</p>
+<p>Nếu hai ta đã không thành đôi thì đành thôi vậy. Tớ chỉ muốn nói rằng tớ rất trân trọng từng khoảnh khắc được trò chuyện cùng cậu. Thật ra thì cậu không làm gì cả, nhưng từ cái khoảnh khắc cậu bước vào cuộc đời tớ thì tớ đã có thêm một mục tiêu mà mình phải làm, có thêm một mục đích để sống mới. Cảm ơn cậu vì là một phần trong thanh xuân của tớ. Cậu giống như tia nắng giữa những ngày u tối, đẹp đến mức tôi chỉ dám đứng từ xa mà nhìn. Tôi luôn muốn chạm tới tia nắng ấy, nhưng càng đưa tay, càng nhận ra mình chẳng thể giữ. Cậu chỉ xuất hiện một chút thôi cũng khiến cả ngày của tôi trở nên dịu dàng. Tôi thích cậu như cách người ta thích một tia nắng biết chẳng thể giữ, nhưng vẫn muốn đứng lại thật lâu. Chỉ tiếc rằng, tôi chưa bao giờ là bầu trời của cậu. Và rồi khi tia nắng ấy tắt, tôi vẫn đứng đây, nhớ một người chưa từng thuộc về mình. Nếu một ngày nào đó cậu gặp khó khăn gì, chỉ cần gọi cho tớ và cho tớ địa chỉ, tớ chắc chắn sẽ đến gặp cậu — lời hứa này có hiệu lực vĩnh viễn. Có lẽ cậu sẽ là người đầu tiên, có thể là cuối cùng mà tớ dành nhiều tình cảm đến thế. Tạm biệt cậu.</p>
+</article>
+<button class="end" onclick="finale()">Khép lại lá thư</button>
+</section>
 
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      stars = Array.from({ length: 120 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.6 + 0.4,
-        a: Math.random(),
-        s: Math.random() * 0.02 + 0.005
-      }));
-    }
+<section class="stage" id="s5">
+  <canvas id="words"></canvas>
+  <p>Cảm ơn cậu<br>vì đã là một phần thanh xuân của tớ</p>
+  <button class="again" onclick="go('s1')">Xem lại từ đầu</button>
+</section>
+<button id="snd" aria-label="Bật hoặc tắt nhạc">♪</button>
+<script>
+// Muốn có khung ảnh như video: đặt ảnh cạnh file này rồi ghi tên, ví dụ 'anh.jpg'
+const PHOTO = '';
+let timer;
+const $ = id => document.getElementById(id);
+function go(id){
+  clearTimeout(timer);
+  document.querySelectorAll('.stage').forEach(s => s.classList.remove('active','gone'));
+  $(id).classList.add('active');
+}
+function openEnv(){
+  $('s1').classList.add('gone');
+  $('s1').classList.remove('active');
+  timer = setTimeout(() => {
+    if(!PHOTO) return go('s3');
+    $('img').src = PHOTO; go('s2');
+    timer = setTimeout(() => go('s3'), 3000);
+  }, 900);
+}
 
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const st of stars) {
-        st.a += st.s;
-        const alpha = 0.25 + 0.75 * Math.abs(Math.sin(st.a));
-        ctx.fillStyle = `rgba(255, 225, 250, ${alpha})`;
-        ctx.beginPath();
-        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(draw);
-    }
+const bg = $('stars'), b = bg.getContext('2d'), hc = $('heart'), h = hc.getContext('2d');
+const stars = Array.from({length:110}, () => [Math.random(), Math.random(), Math.random()*1.5+.3, Math.random()*6]);
+function resize(){
+  bg.width = innerWidth; bg.height = innerHeight;
+  hc.width = hc.clientWidth*2; hc.height = hc.clientHeight*2;
+}
+function heartPath(cx, cy, s){
+  h.beginPath();
+  for(let t=0; t<=6.3; t+=.05){
+    const x = 16*Math.sin(t)**3, y = 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+    h.lineTo(cx+x*s, cy-y*s);
+  }
+  h.closePath();
+}
+function draw(ms){
+  const T = ms/1000;
+  b.clearRect(0,0,bg.width,bg.height);
+  for(const [x,y,r,p] of stars){
+    b.fillStyle = `rgba(255,230,250,${.25+.6*Math.abs(Math.sin(T+p))})`;
+    b.beginPath(); b.arc(x*bg.width, y*bg.height, r, 0, 7); b.fill();
+  }
+  const W = hc.width, H = hc.height, cx = W*.6, cy = H*.48, u = Math.min(W,H);
+  h.clearRect(0,0,W,H);
+  // các vòng hạt xoay quanh tim
+  for(let k=0; k<3; k++) for(let i=0; i<90; i++){
+    const a = i/90*6.283 + T*(.35+k*.12), rx = u*(.3+k*.07);
+    h.fillStyle = i%3 ? '#ff74d4' : '#9fd2ff';
+    h.globalAlpha = .35 + .55*(Math.sin(a)+1)/2;
+    h.beginPath();
+    h.arc(cx+Math.cos(a)*rx, cy+u*.06+Math.sin(a)*rx*.3+Math.cos(a)*rx*.08*(k-1), i%9 ? 2.5 : 6, 0, 7);
+    h.fill();
+  }
+  h.globalAlpha = 1;
+  const s = u*.0145*(1+.05*Math.max(0, Math.sin(T*4)));
+  h.lineJoin = 'round'; h.shadowColor = '#ff3fc0'; h.shadowBlur = 45;
+  h.strokeStyle = '#ff7ad8'; h.lineWidth = 14; heartPath(cx,cy,s); h.stroke();
+  h.strokeStyle = '#fff0fb'; h.lineWidth = 4; h.stroke();
+  // phong bì nhỏ giữa tim
+  const w = u*.11, q = w*.65;
+  h.lineWidth = 4; h.strokeStyle = '#ffd0f2';
+  h.strokeRect(cx-w/2, cy-q/2, w, q);
+  h.beginPath(); h.moveTo(cx-w/2,cy-q/2); h.lineTo(cx,cy+q*.08); h.lineTo(cx+w/2,cy-q/2); h.stroke();
+  h.shadowBlur = 0;
+  requestAnimationFrame(draw);
+}
+addEventListener('resize', resize);
+resize(); requestAnimationFrame(draw);
 
-    window.addEventListener('resize', resize);
-    resize();
-    draw();
-  </script>
+// Hiệu ứng: lá thu, tim bay, sao băng, tia lấp lánh khi chạm
+const fc = $('fx'), f = fc.getContext('2d');
+const rnd = (a,z) => a + Math.random()*(z-a);
+const size = () => { fc.width = innerWidth; fc.height = innerHeight; };
+addEventListener('resize', size); size();
+const leaf = top => ({x:rnd(0,innerWidth), y:top?-20:rnd(0,innerHeight), r:rnd(5,11), v:rnd(.4,1.3), a:rnd(0,6), c:['#ff9a4d','#ff6a7a','#ffc45c','#e96bd0'][rnd(0,4)|0]});
+const leaves = Array.from({length:24}, () => leaf());
+const hearts = Array.from({length:14}, () => ({x:rnd(0,1), y:rnd(0,1), s:rnd(9,20), v:rnd(.0005,.0015)}));
+let sparks = [], meteor = null;
+function burst(x,y,n,pow){
+  for(let i=0;i<n;i++){
+    const a = rnd(0,6.283), v = rnd(.5,pow);
+    sparks.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,life:1,h:rnd(280,345)});
+  }
+}
+addEventListener('pointerdown', e => burst(e.clientX,e.clientY,40,5));
+addEventListener('pointermove', e => burst(e.clientX,e.clientY,2,1.2));
+setInterval(() => { if(!document.hidden && $('s3').classList.contains('active')) burst(rnd(30,innerWidth-30), rnd(40,innerHeight*.35), 60, 4); }, 1400);
+function fxLoop(){
+  const W = fc.width, H = fc.height;
+  f.clearRect(0,0,W,H);
+  f.globalAlpha = .75;
+  leaves.forEach((l,i) => {
+    l.y += l.v; l.a += .02; l.x += Math.sin(l.a)*.8;
+    f.fillStyle = l.c; f.beginPath();
+    f.ellipse(l.x,l.y,l.r,l.r*.5*Math.abs(Math.cos(l.a))+1,l.a,0,7); f.fill();
+    if(l.y > H+20) leaves[i] = leaf(true);
+  });
+  f.fillStyle = '#ff8ee0'; f.globalAlpha = .35;
+  for(const p of hearts){
+    p.y -= p.v; if(p.y < -.05){ p.y = 1.05; p.x = rnd(0,1); }
+    f.font = p.s+'px serif'; f.fillText('♥', p.x*W, p.y*H);
+  }
+  if(!meteor && Math.random() < .008) meteor = {x:rnd(W*.3,W), y:rnd(0,H*.3), life:1};
+  if(meteor){
+    const m = meteor; m.x -= 9; m.y += 5; m.life -= .02;
+    const g = f.createLinearGradient(m.x,m.y,m.x+90,m.y-50);
+    g.addColorStop(0,'#fff'); g.addColorStop(1,'transparent');
+    f.globalAlpha = Math.max(m.life,0); f.strokeStyle = g; f.lineWidth = 2;
+    f.beginPath(); f.moveTo(m.x,m.y); f.lineTo(m.x+90,m.y-50); f.stroke();
+    if(m.life <= 0) meteor = null;
+  }
+  sparks = sparks.filter(p => (p.life -= .018) > 0).slice(-500);
+  for(const p of sparks){
+    p.x += p.dx; p.y += p.dy; p.dy += .03;
+    f.globalAlpha = p.life; f.fillStyle = `hsl(${p.h} 100% 75%)`;
+    f.beginPath(); f.arc(p.x,p.y,2.2*p.life+.5,0,7); f.fill();
+  }
+  f.globalAlpha = 1;
+  requestAnimationFrame(fxLoop);
+}
+fxLoop();
+
+// Đoạn kết: hạt sáng bay lại thành tên
+const wc = $('words'), w = wc.getContext('2d');
+let dots = [], running = false;
+function finale(){
+  go('s5');
+  const W = wc.width = innerWidth, H = wc.height = Math.round(innerHeight*.55);
+  const t = document.createElement('canvas'); t.width = W; t.height = H;
+  const x = t.getContext('2d'), fs = Math.min(W/5, 90);
+  x.font = `600 ${fs}px "Dancing Script", cursive`; x.textAlign = 'center';
+  x.fillText('Mùa Thu', W/2, H*.45); x.fillText('Paris', W/2, H*.45+fs*1.1);
+  const d = x.getImageData(0,0,W,H).data;
+  dots = [];
+  for(let j=0;j<H;j+=3) for(let i=0;i<W;i+=3)
+    if(d[(j*W+i)*4+3] > 128) dots.push({x:rnd(0,W), y:rnd(0,H), tx:i, ty:j, k:rnd(.015,.04), h:rnd(290,345)});
+  if(!running){ running = true; wordLoop(); }
+}
+function wordLoop(){
+  w.clearRect(0,0,wc.width,wc.height);
+  const now = performance.now()/500;
+  for(const p of dots){
+    p.x += (p.tx-p.x)*p.k; p.y += (p.ty-p.y)*p.k;
+    w.fillStyle = `hsl(${p.h} 100% ${75+20*Math.sin(now+p.tx/30)}%)`;
+    w.fillRect(p.x,p.y,2.2,2.2);
+  }
+  requestAnimationFrame(wordLoop);
+}
+// Nhạc nền tự tạo, không cần file mp3
+let ac, music;
+function note(freq, at){
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = 'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(.09, at+.03);
+  g.gain.exponentialRampToValueAtTime(.001, at+2.2);
+  o.connect(g).connect(ac.destination); o.start(at); o.stop(at+2.3);
+}
+let step = 0;
+function playStep(){
+  const chords = [[262,330,392,494],[220,262,330,392],[175,220,262,330],[196,247,294,370]];
+  const c = chords[(step/8|0)%4], i = [0,1,2,3,2,1,2,1][step%8];
+  note(c[i]*2, ac.currentTime);
+  if(step%8 === 0) note(c[0]/2, ac.currentTime);
+  step++;
+}
+function toggleMusic(){
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  ac.resume();
+  if(music){ clearInterval(music); music = null; }
+  else { playStep(); music = setInterval(playStep, 420); }
+  $('snd').style.background = music ? '#ff5ec4' : 'none';
+}
+$('snd').onclick = toggleMusic;
+document.querySelector('.env').addEventListener('click', () => { if(!music) toggleMusic(); });
+</script>
 </body>
 </html>
